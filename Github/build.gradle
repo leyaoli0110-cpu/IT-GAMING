@@ -78,3 +78,10 @@ pause
 tasks.named('dist') {
     dependsOn tasks.named('generateLaunchScripts')
 }
+// IntelliJ's run button starts main() through its own Gradle task, not through "run".
+// Give every Java run task the option that macOS needs.
+tasks.withType(JavaExec).configureEach {
+    if (System.properties['os.name'].toLowerCase().contains('mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
