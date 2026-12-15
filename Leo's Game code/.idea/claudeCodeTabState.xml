@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeTabState">
+    <option name="tabSessions">
+      <map>
+        <entry key="0">
+          <value>
+            <TabSessionState>
+              <option name="projectPath" value="C:\Users\Gebruiker\Downloads\your-game-project" />
+              <option name="provider" value="claude" />
+              <option name="sessionId" value="13bb32fb-fa3d-4ace-9873-8d5ab6c67541" />
+              <option name="cwd" value="C:\Users\Gebruiker\Downloads\your-game-project" />
+              <option name="model" value="claude-sonnet-5[1m]" />
+              <option name="permissionMode" value="acceptEdits" />
+              <option name="claudeSupplierId" value="__cli_login__" />
+              <option name="codexSupplierId" value="__session_supplier_unavailable__" />
+              <option name="ompApprovalMode" value="" />
+              <option name="reviewTargetId" value="945fc4e5-7b4c-4779-9b68-00d44e95a4fc" />
+            </TabSessionState>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
