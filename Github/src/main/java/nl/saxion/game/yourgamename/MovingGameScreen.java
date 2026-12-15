@@ -46,6 +46,7 @@ public class MovingGameScreen extends YourGameScreen {
             case Input.Keys.A -> movement.requestDirection("left");
             case Input.Keys.S -> movement.requestDirection("down");
             case Input.Keys.D -> movement.requestDirection("right");
+            case Input.Keys.ESCAPE -> GameApp.switchScreen("MainMenu");
             default -> { return super.keyDown(key); }
         }
         return true;
