@@ -35,7 +35,7 @@ public class MovingGameScreen extends YourGameScreen {
 
         // B13: The snake is in place, so we can now find empty squares for the coins.
         coins = Coin.spawn(STARTING_COINS, getWorldWidth(), getWorldHeight(), size, headX, headY, body);
-        enemy = new EnemySnake(100,100);
+        enemy = new EnemySnake(300,100,size);
     }
 
     @Override
