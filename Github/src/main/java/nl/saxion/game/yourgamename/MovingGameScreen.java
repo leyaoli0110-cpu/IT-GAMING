@@ -11,6 +11,7 @@ public class MovingGameScreen extends YourGameScreen {
     private boolean firstFrame;
     static final int STARTING_COINS = 3;
     ArrayList<Coin> coins;
+    EnemySnake enemy;
 
     @Override
     public void show() {
@@ -34,6 +35,7 @@ public class MovingGameScreen extends YourGameScreen {
 
         // B13: The snake is in place, so we can now find empty squares for the coins.
         coins = Coin.spawn(STARTING_COINS, getWorldWidth(), getWorldHeight(), size, headX, headY, body);
+        enemy = new EnemySnake(100,100);
     }
 
     @Override
@@ -87,6 +89,8 @@ public class MovingGameScreen extends YourGameScreen {
         for (Coin coin : coins) {
             coin.draw(size);
         }
+        // B18: Draw the enemy as a red square.
+        enemy.draw();
         GameApp.endShapeRendering();
     }
 
