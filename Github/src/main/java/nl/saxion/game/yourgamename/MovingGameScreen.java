@@ -14,6 +14,7 @@ public class MovingGameScreen extends YourGameScreen {
     EnemySnake enemy;
     Boss boss;
     int level = 1;
+    int defeatedEnemies = 0;
     static final int FINAL_LEVEL = 3;
 
     @Override
@@ -31,6 +32,8 @@ public class MovingGameScreen extends YourGameScreen {
         }
 
         firstFrame = true;
+        defeatedEnemies = 0;
+        GameApp.addFont("hud", "fonts/basic.ttf", 28);
 
         // Start movement and body following from the centred positions.
         // Calling show again also starts a fresh movement route.
@@ -104,6 +107,19 @@ public class MovingGameScreen extends YourGameScreen {
             boss.draw();
         }
         GameApp.endShapeRendering();
+        GameApp.startSpriteRendering();
+        GameApp.drawTextCentered("hud", "Enemies defeated: " + defeatedEnemies, 180, getWorldHeight() - 30, "white");
+        GameApp.endSpriteRendering();
+    }
+
+    @Override
+    public void hide() {
+
+        GameApp.disposeFont("hud");
+    }
+    // B22: Call this when an enemy is defeated (B21).
+    void enemyDefeated() {
+        defeatedEnemies++;
     }
 
     // B11: If part of a square is outside the map, draw that part on the other side.
