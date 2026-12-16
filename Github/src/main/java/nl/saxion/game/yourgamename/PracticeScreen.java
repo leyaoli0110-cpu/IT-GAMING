@@ -4,8 +4,8 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import nl.saxion.gameapp.GameApp;
 
-// Only used by --demo. A fixed hazard supplies a loss event while the team's
-// enemy code is still separate. This does not change the normal game.
+// Only used by --demo. A fixed hazard and a few keys give quick loss and
+// defeat events for testing. This does not change the normal game.
 public class PracticeScreen extends LevelScreen {
     private float hazardX;
     private float hazardY;
@@ -76,7 +76,8 @@ public class PracticeScreen extends LevelScreen {
         }
         if (preview) return true;
         if (key == Input.Keys.E) {
-            progress().enemyDefeated();
+            // Counts like a real defeat, so the B22 counter goes up as well.
+            enemyDefeated();
             return true;
         }
         if (key == Input.Keys.L) {

@@ -78,11 +78,21 @@ public class SnakeMovement {
         void check(float fromX, float fromY, float toX, float toY);
     }
 
+    // B20: The enemy snake uses this to choose its next direction
+    // each time its head starts a new square.
+    interface CornerTurn {
+        void choose();
+    }
+
     public void update(float delta) {
         update(delta, null);
     }
 
     void update(float delta, HeadSlide slide) {
+        update(delta, slide, null);
+    }
+
+    void update(float delta, HeadSlide slide, CornerTurn cornerTurn) {
         // Avoid an invalid time or speed causing an endless movement loop.
         if (!Float.isFinite(delta) || delta < 0
                 || !Float.isFinite(moveSpeed) || moveSpeed < 0) {
@@ -100,6 +110,11 @@ public class SnakeMovement {
 
         // A slow frame may cross several squares.
         while (distance > 0) {
+            // B20: The enemy chooses a direction before it starts the next square.
+            if (progress == 0 && nextDirection.isEmpty() && cornerTurn != null) {
+                cornerTurn.choose();
+            }
+
             // B06: Change direction only when starting the next square.
             // With no movement, the waiting turn must stay in the queue.
             if (progress == 0 && !nextDirection.isEmpty()) {

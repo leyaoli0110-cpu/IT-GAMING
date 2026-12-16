@@ -1,4 +1,4 @@
-Snakeman | Team build | B02-B19, B24-B28, B33, B34, B37 | December 16th, 2026
+Snakeman | Team build | B02-B21, B23-B28, B33, B34, B37 | December 16th, 2026
 
 Run the game
 Open this folder (the one with build.gradle) in IntelliJ and select JDK 21.
@@ -11,14 +11,16 @@ Touch a gold coin with the snake's head to collect it. The coin disappears
 and the counter in the top-left corner goes up by one.
 Touch a red growth item with the snake's head to eat it. The item disappears
 and the snake's body gets one segment longer.
+A red enemy snake moves around the map by itself and chases your head.
+If its head runs into your body, the enemy disappears. If your head runs
+into its body, you lose and the Game Over screen opens.
 Press Esc to return to the main menu. START GAME then begins a new game.
 Left-click EXIT on the main menu to close the game.
 
 Practice mode
-The enemy snake does not move or collide in this build, so the normal game
-has no way to lose yet. Practice mode adds a red X and a few keys so that
-Game Over, Restart and the level targets can be shown. Start it with the
-program argument --demo.
+Practice mode adds a red X and a few keys so that Game Over, Restart and the
+level targets can be checked quickly. Start it with the program argument
+--demo.
   Windows     double-click Run_Demo.bat
   Terminal    gradlew.bat run --args="--demo"
               (Mac or Linux: ./gradlew run --args="--demo")
@@ -69,12 +71,22 @@ B17  Only the snake's head eats growth items. GrowingSnakeMovement passes each
 B18  EnemySnake.draw shows the enemy in red, so it differs from the green
      player.
 B19  MovingGameScreen.show creates one enemy with a head and three body squares
-     at a fixed place. It does not move or collide yet (B20, B21, B23).
+     at a fixed starting place.
+B20  EnemySnake moves by itself. At the start of each square,
+     EnemyEntities.chooseDirection turns it towards the player's head. It never
+     reverses and never leaves the screen. Its speed rises from 20 to 140 units
+     per second over 30 seconds and starts again when the player goes through
+     a wall.
+B21  When the enemy's head touches the player's body, SnakeCollision reports
+     PLAYER_WINS. The enemy disappears and MovingGameScreen.enemyDefeated()
+     counts it.
+B23  When the player's head touches the enemy's body, SnakeCollision reports
+     ENEMY_WINS. The snake stops and LevelScreen.playerLost() opens Game Over.
 B24  The game opens on the main menu. START GAME begins a new game at level 1
      and Esc in the game returns to the menu. See MovingGameScreen.keyDown.
 B25  GameOverScreen shows the level, the coins and the defeated enemies.
-     LevelScreen.playerLost() opens it. Until the enemy tasks call it, only
-     practice mode does (the red X or the L key).
+     LevelScreen.playerLost() opens it. The enemy calls it (B23), and so do the
+     red X and the L key in practice mode.
 B26  Restart reloads the current level. LevelScreen.show resets movement,
      direction, snake length, pickups and the attempt's defeat count. The coin
      counter returns to the number the player had when entering the level.
@@ -93,12 +105,14 @@ B37  VictoryScreen shows "You win!" and Enter returns to the main menu.
      Nothing opens it yet. It is for the moment the boss is defeated (B36).
 
 Connecting the next tasks
-LevelScreen is the screen that plays. These calls are for the tasks that
-are still open.
-  playerLost()                Call once when the player loses (B23, B42).
-                              It opens Game Over. Stop that update afterwards.
-  progress().enemyDefeated()  Call once per enemy removed (B21).
-  progress().defeated()       The number for the defeated counter (B22).
+LevelScreen is the screen that plays. These calls connect the enemy code
+and the tasks that are still open.
+  playerLost()                Opens Game Over. MovingGameScreen calls it when
+                              SnakeCollision reports ENEMY_WINS. A head-on
+                              loss (B42) can use the same result.
+  enemyDefeated()             MovingGameScreen calls it once per defeated enemy.
+                              LevelScreen also counts it towards the target.
+  progress().defeated()       Defeated enemies in this attempt.
   progress().targetReached()  True when the level's target is met (B29).
   startLevel(number, coins)   Loads a fresh level (B30). Pass coinsCollected
                               to carry the coins into it (B43).
@@ -113,6 +127,14 @@ which extends MovingGameScreen, and GrowingSnakeMovement extends SnakeMovement,
 so the earlier classes are reused as they were. The only earlier file that
 changed is the launcher Main.java. PracticeScreen supplies the red X and the
 practice keys only.
+
+B20, B21 and B23 come from Leo's enemy code (commit c0fcedd, the copy in the
+folder IT-GAMING-main (1)). EnemyEntities, SnakeCollision and the moving
+EnemySnake were added as he wrote them. SnakeMovement gained the CornerTurn
+hook that EnemySnake uses, YourGameScreen gained isPlayerAlive(), and
+MovingGameScreen moves the enemy and handles the collisions. The snake still
+starts with three body squares, and keyDown still handles WASD and Esc.
+Leo's unit tests are in src/test/java. Run them with the Gradle test task.
 
 Main.java registers the menu, the playing screen, Game Over and the victory
 screen. The window is 960 x 540 and its title is Snakeman.
@@ -142,5 +164,7 @@ B25-B28 and the practice mode (LevelProgress, LevelScreen, GameOverScreen,
 Portal, PracticeScreen) were developed with assistance from OpenAI Codex.
 These files were merged into this build on 16 December 2026 with Claude
 (Main.java, the level number line in LevelScreen.show and this README).
+Leo's enemy code was merged on 16 December 2026 with Claude, which added the
+enemyDefeated() and playerLost() calls in MovingGameScreen and LevelScreen.
 The course asks for all AI use to be listed in the portfolio's list of
 sources and AI statement.
