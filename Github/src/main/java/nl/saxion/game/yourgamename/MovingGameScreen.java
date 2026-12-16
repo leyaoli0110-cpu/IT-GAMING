@@ -33,7 +33,7 @@ public class MovingGameScreen extends YourGameScreen {
 
         firstFrame = true;
         defeatedEnemies = 0;
-        GameApp.addFont("hud", "fonts/basic.ttf", 28);
+        GameApp.addFont("hud", "fonts/basic.ttf", 36);
 
         // Start movement and body following from the centred positions.
         // Calling show again also starts a fresh movement route.
@@ -108,7 +108,7 @@ public class MovingGameScreen extends YourGameScreen {
         }
         GameApp.endShapeRendering();
         GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("hud", "Enemies defeated: " + defeatedEnemies, 180, getWorldHeight() - 30, "white");
+        GameApp.drawTextCentered("hud", "Enemies defeated: " + defeatedEnemies, 130, getWorldHeight() - 80, "white");
         GameApp.endSpriteRendering();
     }
 
