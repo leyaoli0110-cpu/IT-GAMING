@@ -37,11 +37,18 @@ public class YourGameScreen extends ScalableGameScreen {
 
         GameApp.clearScreen("black");
         GameApp.startShapeRenderingFilled();
-        for (BodyPart part : body) {
-            GameApp.drawRect(part.x, part.y, size, size, "green-700");   // body
+        if (isPlayerAlive()) {
+            for (BodyPart part : body) {
+                GameApp.drawRect(part.x, part.y, size, size, "green-700");   // body
+            }
+            GameApp.drawRect(headX, headY, size, size, "green-500");          // head
         }
-        GameApp.drawRect(headX, headY, size, size, "green-500");          // head
         GameApp.endShapeRendering();
+    }
+
+    // B23: A screen with enemies returns false after the player has lost.
+    protected boolean isPlayerAlive() {
+        return true;
     }
 
     @Override

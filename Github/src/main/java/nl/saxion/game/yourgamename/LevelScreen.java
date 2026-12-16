@@ -62,11 +62,20 @@ public class LevelScreen extends GrowthGameScreen {
                 size, headX, headY, body, coins));
     }
 
-    // B25. Called by the collision code as soon as the player loses.
+    // B25. Called by the collision code as soon as the player loses (B23).
+    @Override
     public void playerLost() {
         if (current.isLost() || GameApp.getCurrentScreen() != this) return;
         current.lose();
         GameApp.switchScreen(GameOverScreen.NAME);
+    }
+
+    // B21. Called by the collision code once per defeated enemy. B22 shows the
+    // count, and the level progress counts it towards the target.
+    @Override
+    void enemyDefeated() {
+        super.enemyDefeated();
+        current.enemyDefeated();
     }
 
     void restartLevel() {

@@ -12,6 +12,7 @@ repositories {
 
 dependencies {
     implementation group: 'io.gitlab.evertduipmans', name: 'saxiongameapp', version: '1.0.1'
+    testImplementation 'junit:junit:4.13.2'
 }
 
 application {
