@@ -138,7 +138,12 @@ public class MovingGameScreen extends YourGameScreen {
         }
         GameApp.endShapeRendering();
         GameApp.startSpriteRendering();
-        GameApp.drawTextCentered("hud", "Enemies defeated: " + defeatedEnemies, 130, getWorldHeight() - 80, "white");
+        // B22: Start at x = 20, the left margin of the Coins counter, so the whole
+        // text stays on screen. drawText uses the bottom-left corner, so subtract
+        // half the text height to keep the text on the same line as before.
+        String defeatedText = "Enemies defeated: " + defeatedEnemies;
+        float defeatedY = getWorldHeight() - 80 - GameApp.getTextHeight("hud", defeatedText) / 2;
+        GameApp.drawText("hud", defeatedText, 20, defeatedY, "white");
         GameApp.endSpriteRendering();
     }
 
